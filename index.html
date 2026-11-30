@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>أول حب</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500&display=swap">
+<style>
+/* جواب مقفول بالليل، يتفتح بالباسورد */
+:root{color-scheme:dark;--bg:#2a0f24;--paper:#fbe9ec;--ink:#4a1431;--rose:#ff7a9c;--soft:#e9c3d2;--display:'Aref Ruqaa',serif;--body:'Tajawal',sans-serif}
+body{background:var(--bg);color:var(--paper);font-family:var(--body);font-size:18px;line-height:1.9;direction:rtl;text-align:center}
+main{box-sizing:border-box;min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.5;margin:0}
+.heart{font-size:3.5rem;color:var(--rose);line-height:1;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+form{display:flex;flex-direction:column;gap:12px;width:min(100%,300px)}
+input,button{font:inherit;border-radius:999px;padding:8px 20px;text-align:center}
+input{background:transparent;color:var(--paper);border:1px solid var(--soft);direction:ltr}
+button{background:var(--rose);color:var(--ink);border:0;font-weight:500;cursor:pointer}
+:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+#err{min-height:1.9em;margin:0;color:var(--soft)}
+article{box-sizing:border-box;background:var(--paper);color:var(--ink);width:min(100%,520px);padding:32px 24px;border-radius:6px;display:flex;flex-direction:column;gap:16px}
+article p{margin:0}
+.sign{font-family:var(--display);font-size:1.7rem}
+#more{align-self:center}
+@media (prefers-reduced-motion:reduce){.heart{animation:none}}
+</style>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<main id="gate">
+  <div class="heart" aria-hidden="true">♥</div>
+  <h1>في كلام ليكي إنتي بس يا رهوفه</h1>
+  <form id="f">
+    <label for="pw">اكتبي الباسورد</label>
+    <input id="pw" type="password" autocomplete="off" autocapitalize="off">
+    <button>افتحي</button>
+    <p id="err" role="alert"></p>
+  </form>
+</main>
+<main id="letter" hidden>
+  <div class="heart" aria-hidden="true">♥</div>
+  <h1>رهف، إنتي أول حب في حياتي</h1>
+  <article>
+    <p>قبلك كنت فاكر إن الحب كلام بنسمعه في الأغاني، لحد ما ظهرتي إنتي وفهمت كل أغنية.</p>
+    <p>إنتي أول حب في حياتي، أول واحدة قلبي يختارها من غير ما يستأذنني، وأول واحدة أحس إن وجودها لوحده كفاية.</p>
+    <p>بصحى وإنتي أول حاجة في بالي، وبنام وإنتي آخر حاجة فيه، وبين الاتنين مبتغيبيش.</p>
+    <p>ضحكتك بتصلح يومي مهما كان وحش، وصوتك بيطمني، وكلمة منك بتفرق معايا أكتر ما تتخيلي.</p>
+    <p>مش هقولك إني هعرف أوصف اللي جوايا، لأن مفيش كلام يكفيه. بس عايزك تعرفي إنك أغلى حاجة عندي، وإني عايز أفضل جنبك في الحلو والوحش.</p>
+    <p class="sign">بحبك أوي يا رهوفه</p>
+  </article>
+  <button id="more" type="button">دوسي هنا</button>
+  <p id="count" aria-live="polite"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('pw').value.trim().toLowerCase()==='rahofa'){$('gate').hidden=true;$('letter').hidden=false;scrollTo(0,0);$('song').play().catch(()=>{})}
+  else $('err').textContent='الباسورد مش صح، جربي تاني';
+});
+const lines=['بحبك','بحبك أوي','بحبك أكتر من امبارح','وهفضل أحبك يا رهوفه ♥'];
+let i=0;
+$('more').onclick=()=>{$('count').textContent=lines[Math.min(i++,lines.length-1)]};
+</script>
+</html>
